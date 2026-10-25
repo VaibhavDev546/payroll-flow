@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import AuthShell from './auth/auth-shell'
 import {
   Activity, AlertCircle, ArrowDownRight, ArrowUpRight, Bell, BriefcaseBusiness,
   CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, CircleDollarSign,
@@ -32,6 +33,10 @@ const fmt = (n: number) => `₹${n.toLocaleString('en-IN', { minimumFractionDigi
 const shortFmt = (n: number) => n >= 10000000 ? `₹${(n / 10000000).toFixed(1)}Cr` : n >= 100000 ? `₹${(n / 100000).toFixed(1)}L` : `₹${(n / 1000).toFixed(0)}K`
 
 export default function Page() {
+  return <AuthShell><DashboardApp /></AuthShell>
+}
+
+function DashboardApp() {
   const [active, setActive] = useState('dashboard')
   const [employees, setEmployees] = useState(initialEmployees)
   const [query, setQuery] = useState('')
