@@ -34,11 +34,12 @@ async function getCsrfToken() {
   if (csrfToken) return csrfToken
   const response = await fetch(`${API_BASE_URL}/auth/csrf/`, { credentials: 'include' })
   const body = await response.json()
-  if (!response.ok || typeof body.csrfToken !== 'string') {
+  const token = body?.csrfToken
+  if (!response.ok || typeof token !== 'string') {
     throw new ApiError('Unable to initialize a secure connection to the backend.', response.status)
   }
-  csrfToken = body.csrfToken
-  return csrfToken
+  csrfToken = token
+  return token
 }
 
 function getErrorMessage(body: unknown, fallback: string) {

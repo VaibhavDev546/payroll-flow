@@ -8,7 +8,6 @@ export type TenantSignupDetails = {
   tenantSlug: string
   fullName: string
   email: string
-  password: string
 }
 
 type Props = {
@@ -24,22 +23,19 @@ export function TenantLogin({ error, onLogin, onSignup }: Props) {
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
+  const [signupSent, setSignupSent] = useState(false)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setFormError('')
-    if (mode === 'signup' && password !== confirmPassword) {
-      setFormError('Passwords do not match.')
-      return
-    }
-
+    setSignupSent(false)
     setSubmitting(true)
     try {
       if (mode === 'signup') {
-        await onSignup({ organizationName, tenantSlug: tenant, fullName, email, password })
+        await onSignup({ organizationName, tenantSlug: tenant, fullName, email })
+        setSignupSent(true)
       } else {
         await onLogin(tenant, email, password)
       }
@@ -58,15 +54,21 @@ export function TenantLogin({ error, onLogin, onSignup }: Props) {
           <div><strong>Northstar</strong><small>HR &amp; Payroll workspace</small></div>
         </div>
         <div className="tenant-auth-mode" role="tablist" aria-label="Account access">
-          <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => { setMode('login'); setFormError('') }}>Sign in</button>
-          <button type="button" role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'active' : ''} onClick={() => { setMode('signup'); setFormError('') }}>Create workspace</button>
+          <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => { setMode('login'); setSignupSent(false); setFormError('') }}>Sign in</button>
+          <button type="button" role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'active' : ''} onClick={() => { setMode('signup'); setSignupSent(false); setFormError('') }}>Create workspace</button>
         </div>
         <div className="eyebrow">{mode === 'login' ? 'Secure workspace access' : 'New organization'}</div>
         <h1>{mode === 'login' ? 'Sign in to your workspace' : 'Create your workspace'}</h1>
         <p>{mode === 'login' ? 'Use your tenant slug and account credentials.' : 'Set up your organization and tenant administrator account.'}</p>
         {(formError || error) && <div className="tenant-api-error" role="alert">{formError || error}</div>}
 
-        {mode === 'signup' ? (
+        {signupSent ? (
+          <div className="tenant-signup-success" role="status">
+            <strong>Check your email</strong>
+            <p>We sent an activation link to {email}. Use it to set your password and activate your workspace.</p>
+            <button type="button" className="primary-btn tenant-login-submit" onClick={() => { setMode('login'); setSignupSent(false) }}>Back to sign in</button>
+          </div>
+        ) : mode === 'signup' ? (
           <div className="signup-grid">
             <label>Organization name
               <input value={organizationName} onChange={event => setOrganizationName(event.target.value)} autoComplete="organization" placeholder="Your company" maxLength={150} required />
@@ -79,12 +81,6 @@ export function TenantLogin({ error, onLogin, onSignup }: Props) {
             </label>
             <label>Email address
               <input type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@company.com" required />
-            </label>
-            <label>Password
-              <input type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} minLength={8} required />
-            </label>
-            <label>Confirm password
-              <input type="password" autoComplete="new-password" value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} minLength={8} required />
             </label>
           </div>
         ) : (

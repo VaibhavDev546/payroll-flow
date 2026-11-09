@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { TenantLogin, type TenantSignupDetails } from '@/components/tenant-login'
 import { PayrollWorkflow, TenantPayslips } from '@/components/payroll-workflow'
-import { ApiError, apiBaseUrl, getTenantUser, tenantLogin, tenantLogout, type TenantUser } from '@/lib/tenant-api'
+import { ApiError, apiBaseUrl, getTenantUser, tenantLogin, tenantLogout, tenantRequest, type TenantUser } from '@/lib/tenant-api'
 
 const ADMIN_APP_URL = process.env.NEXT_PUBLIC_ADMIN_APP_URL ?? 'http://localhost:3001'
 
@@ -74,8 +74,16 @@ export default function Page() {
     setTenantUser(user)
     setAuthStatus('signed-in')
   }
-  const signUp = async (_details: TenantSignupDetails) => {
-    throw new Error('Tenant signup is not connected to the backend yet.')
+  const signUp = async (details: TenantSignupDetails) => {
+    await tenantRequest('/auth/signup/', {
+      method: 'POST',
+      body: JSON.stringify({
+        organization_name: details.organizationName,
+        tenant_slug: details.tenantSlug,
+        full_name: details.fullName,
+        email: details.email,
+      }),
+    }, false)
   }
   const signOut = async () => {
     try {
@@ -107,7 +115,7 @@ export default function Page() {
       <main className="content"><div className="breadcrumbs"><Home /> <span>/</span> {pageTitle}</div>{active === 'dashboard' && <Dashboard onAction={(a) => setActive(a)} />}{active === 'employees' && <Employees data={filtered} query={query} setQuery={setQuery} onAdd={() => setModal('employee')} onView={setSelectedEmployee} />}{active === 'departments' && <Departments onNotify={notify} />}{active === 'attendance' && <Attendance onNotify={notify} />}{active === 'leave' && <Leave onApply={() => setModal('leave')} onNotify={notify} />}{active === 'payroll' && tenantUser && <PayrollWorkflow tenant={tenantUser.tenant} permissions={tenantUser.permissions} />}{active === 'payslips' && tenantUser && <TenantPayslips tenant={tenantUser.tenant} />}{active === 'reports' && <Reports onNotify={notify} />}{active === 'settings' && <SettingsPage onNotify={notify} />}</main>
     </div>
     {selectedEmployee && <EmployeeDrawer employee={selectedEmployee} onClose={() => setSelectedEmployee(null)} onNotify={notify} />}
-    {modal && <Modal type={modal} onClose={() => setModal(null)} onSave={(message) => { setModal(null); notify(message) }} onAdd={(employee) => { setEmployees([...employees, employee]); setModal(null); notify('Employee added successfully') }} />}
+    {modal && <Modal type={modal} onClose={() => setModal(null)} onSave={(message: string) => { setModal(null); notify(message) }} onAdd={(employee: typeof initialEmployees[number]) => { setEmployees([...employees, employee]); setModal(null); notify('Employee added successfully') }} />}
     {toast && <div className="toast"><Check />{toast}</div>}
   </div>
 }
