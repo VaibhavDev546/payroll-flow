@@ -1,10 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import './tenant-connection.css'
 
 export const metadata: Metadata = {
-  title: 'Northstar HR & Payroll',
-  description: 'A modern HR and payroll workspace for growing teams.',
+  title: 'ERP Management — Payroll Flow',
+  description: 'Tenant HR and payroll workspace connected to ERP Management.',
   generator: 'v0.app',
   icons: {
     icon: [

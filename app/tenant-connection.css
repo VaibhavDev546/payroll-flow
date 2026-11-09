@@ -1,0 +1,64 @@
+.tenant-login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); }
+.tenant-login-card { width: min(100%, 430px); display: grid; gap: 15px; padding: 30px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 18px 60px #17223812; }
+.tenant-auth-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 8px; background: #f0f3f7; }
+.tenant-auth-mode button { min-height: 36px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.tenant-auth-mode button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px #17223818; }
+.tenant-login-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.tenant-login-brand strong, .tenant-login-brand small { display: block; }
+.tenant-login-brand strong { color: var(--ink); font: 800 17px Manrope, sans-serif; }
+.tenant-login-brand small { margin-top: 2px; color: var(--muted); font-size: 11px; }
+.tenant-login-card h1 { margin: -8px 0 0; color: var(--ink); font: 800 23px Manrope, sans-serif; }
+.tenant-login-card > p { margin: -8px 0 0; color: var(--muted); font-size: 12px; }
+.tenant-login-card label { display: grid; gap: 7px; color: var(--ink); font-size: 12px; font-weight: 600; }
+.tenant-login-card input, .payroll-create-form input, .payroll-create-form select { min-width: 0; padding: 10px 11px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); }
+.tenant-login-submit { width: 100%; justify-content: center; margin-top: 4px; }
+.tenant-login-submit:disabled { opacity: .6; cursor: wait; }
+.tenant-auth-switch { margin: 0; color: var(--muted); text-align: center; font-size: 12px; }
+.tenant-auth-switch button { padding: 0; border: 0; background: transparent; color: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
+.tenant-api-error { padding: 10px 12px; border: 1px solid #efb4b1; border-radius: 7px; background: #fff3f2; color: #a63e39; font-size: 12px; }
+.tenant-api-error[role="alert"] { margin: 12px 0; }
+.admin-panel-link { color: var(--blue); text-align: center; font-size: 12px; text-decoration: none; }
+.admin-panel-link:hover { text-decoration: underline; }
+.sidebar-bottom .admin-panel-link { justify-content: flex-start; color: #c6d1e2; }
+.sidebar-bottom .admin-panel-link svg:last-child { margin-left: auto; }
+.payroll-workflow { display: grid; gap: 16px; }
+.payroll-workflow-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.payroll-workflow-heading h2 { margin: 5px 0; color: var(--ink); font: 800 20px Manrope, sans-serif; }
+.payroll-workflow-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.payroll-refresh, .payroll-secondary-action { display: inline-flex; align-items: center; gap: 7px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); font-size: 12px; }
+.payroll-refresh:disabled { opacity: .6; cursor: wait; }
+.payroll-create-form { display: flex; align-items: end; gap: 10px; padding: 15px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.payroll-create-form label { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
+.payroll-create-form input, .payroll-create-form select { min-width: 120px; }
+.payroll-create-form button { min-height: 38px; }
+.payroll-run-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 12px; }
+.payroll-run-card, .payroll-slip-row { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.payroll-run-top, .payroll-slip-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.payroll-run-top strong, .payroll-run-top small, .payroll-slip-row strong, .payroll-slip-row small { display: block; }
+.payroll-run-top strong, .payroll-slip-row strong { color: var(--ink); font-size: 13px; }
+.payroll-run-top small, .payroll-slip-row small { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.payroll-run-status { padding: 5px 8px; border-radius: 20px; background: #edf1f7; color: #68778d; font-size: 10px; text-transform: capitalize; white-space: nowrap; }
+.payroll-run-status.status-finalized, .payroll-run-status.status-paid { background: #e4f6ed; color: #2e9e70; }
+.payroll-run-status.status-in_review, .payroll-run-status.status-calculated, .payroll-run-status.status-approved { background: #e7edff; color: #4169e1; }
+.payroll-run-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; padding: 13px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.payroll-run-totals span, .payroll-run-totals strong { display: block; }
+.payroll-run-totals span { color: var(--muted); font-size: 9px; }
+.payroll-run-totals strong { margin-top: 5px; color: var(--ink); font-size: 11px; }
+.payroll-issues { color: #a63e39; font-size: 11px; }
+.payroll-run-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.payroll-run-actions button { min-height: 34px; padding: 8px 10px; font-size: 11px; }
+.payroll-run-actions button:disabled { opacity: .6; cursor: wait; }
+.payroll-notice { padding: 10px 12px; border: 1px solid #b5e0cc; border-radius: 7px; background: #effaf4; color: #287c56; font-size: 12px; }
+.payroll-empty { grid-column: 1 / -1; padding: 22px; border: 1px dashed var(--line); border-radius: 9px; color: var(--muted); text-align: center; font-size: 12px; }
+.payslip-heading { margin-top: 12px; }
+.payroll-slip-list { display: grid; gap: 8px; }
+.payroll-slip-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; }
+.payroll-slip-row > span:nth-child(2) { color: var(--ink); font-weight: 700; font-size: 12px; }
+.payroll-slip-row a { display: inline-flex; align-items: center; gap: 3px; color: var(--blue); font-size: 11px; text-decoration: none; }
+@media (max-width: 620px) {
+  .tenant-login-card { padding: 22px; }
+  .payroll-create-form { align-items: stretch; flex-direction: column; }
+  .payroll-create-form input, .payroll-create-form select { width: 100%; }
+  .payroll-slip-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .payroll-slip-row .payroll-run-status { justify-self: start; }
+}
